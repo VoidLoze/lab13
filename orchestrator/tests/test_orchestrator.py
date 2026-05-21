@@ -15,8 +15,7 @@ def orchestrator():
 @pytest.mark.asyncio
 async def test_on_result_sets_future(orchestrator):
     task_id = "test-task-123"
-    loop = asyncio.get_event_loop()
-    future = loop.create_future()
+    future = asyncio.get_running_loop().create_future()
     orchestrator.results[task_id] = future
 
     result_data = {"task_id": task_id, "success": True, "output": "{}"}
@@ -31,17 +30,6 @@ async def test_on_result_sets_future(orchestrator):
 
 @pytest.mark.asyncio
 async def test_send_task_success(orchestrator):
-    mock_nc = AsyncMock()
-    orchestrator.nc = mock_nc
-
-    async def simulate_result():
-        await asyncio.sleep(0.05)
-        for tid, fut in list(orchestrator.results.items()):
-            if not fut.done():
-                fut.set_result(
-                    json.dumps({"task_id": tid, "success": True, "output": '{"ok":true}'})
-                )
-
     with patch.object(orchestrator, "_send_task_once", new_callable=AsyncMock) as mock_send:
         mock_send.return_value = {"task_id": "x", "success": True, "output": "{}"}
         result = await orchestrator.send_task("warehouse.receiving", {"sku": "A", "quantity": 10})

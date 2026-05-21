@@ -24,6 +24,17 @@
 
 ## Быстрый старт
 
+### 0. Виртуальное окружение Python (рекомендуется)
+
+```bash
+cd /Users/nikitanovikov/Desktop/lab13
+python3 -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r orchestrator/requirements.txt
+```
+
+Дальнейшие команды с Python выполняйте в активированном venv (`python`, `pip` из PATH).
+
 ### 1. NATS
 
 ```bash
@@ -48,8 +59,12 @@ AGENT_ID=agent-3 LOG_FILE=../logs/agent-3.log go run ./cmd/agent &
 
 ```bash
 cd orchestrator
+# при активированном venv:
 pip install -r requirements.txt
 python -m uvicorn api:app --port 8000
+
+# или через скрипт (использует python из активного venv или python3 из PATH):
+../scripts/start_orchestrator.sh
 ```
 
 ### 4. Демо-запросы

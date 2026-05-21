@@ -97,7 +97,7 @@ class AgentOrchestrator:
             "payload": json.dumps(payload, ensure_ascii=False),
         }
 
-        future: asyncio.Future = asyncio.get_event_loop().create_future()
+        future: asyncio.Future = asyncio.get_running_loop().create_future()
         self.results[task_id] = future
 
         logger.info("Отправка задачи %s типа %s", task_id, task_type)
